@@ -1,25 +1,20 @@
 package backend.service;
 
-import java.util.List;
-
-import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import backend.entity.Project;
-import backend.repository.ProjectRepository;
 
-@Service
-public class ProjectService {
-	 private final ProjectRepository repository;
+public interface ProjectService {
 
-	    public ProjectService(ProjectRepository repository) {
-	        this.repository = repository;
-	    }
+	
+	 Project create(Project project);
 
-	    public Project saveProject(Project project) {
-	        return repository.save(project);
-	    }
+	    Page<Project> getAll(Pageable pageable);
 
-	    public List<Project> getAllProjects() {
-	        return repository.findAll();
-	    }
+	    Project getById(Long id);
+
+	    Project update(Long id, Project project);
+
+	    void delete(Long id);
 }
